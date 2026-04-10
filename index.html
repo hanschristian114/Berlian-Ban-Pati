@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BERLIAN BAN PATI</title>
+<style>
+* {margin:0; padding:0; box-sizing:border-box; font-family: Arial;}
+body {background:#f5f5f5;}
+
+/* HEADER */
+.header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 30px;
+    background:white;
+    position:sticky;
+    top:0;
+    z-index: 999;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+.header-left {display:flex; flex-direction:column;}
+.title {font-size:30px; font-weight:bold;}
+.alamat {color:#555; font-size:16px; margin-top:5px;}
+.header-right {display:flex; align-items:center; gap:20px;}
+.hari {color:#555;}
+.jam {color:#555;}
+.nav-menu a {
+    margin-left:15px;
+    text-decoration:none;
+    color:#333;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+.nav-menu a:hover {color:#ff6600;}
+
+/* HERO */
+.hero {
+    height:90vh;
+    background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)), url('cover.jpg');
+    background-size:cover;
+    background-position:top;
+    color:white;
+    display:flex;
+    justify-content:flex-start;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding-top:20px;
+}
+.hero h1 {font-size:36px; margin-bottom:10px;}
+.hero p {font-size:20px; margin-bottom:20px;}
+.btn {
+    background:#ff6600;
+    padding:12px 50px;
+    color:white;
+    text-decoration:none;
+    border-radius:5px;
+    margin-top:10px;
+}
+
+/* SECTION */
+.section {padding:150px 30px; text-align:center; transition:0.5s;}
+.products {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+}
+.product {
+    background:white;
+    width:200px;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+.section h2 {margin-bottom:50px;}
+.product:hover {transform:translateY(20px);}
+.product img {width:100%; border-radius:30px;}
+.product h3 {margin-top:10px;}
+
+/* BRAND */
+.brands {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:50px;
+}
+.brand-logo {width:150px; cursor:pointer; transition:0.3s;}
+.brand-logo:hover {transform:scale(1.1);}
+
+/* OVERLAY */
+.brand-overlay {
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:rgba(0,0,0,0.7);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+.overlay-content {
+    background:white;
+    padding:10px;
+    border-radius:10px;
+    max-width:900px;
+    width:80%;
+    max-height:90%;
+    overflow-y:auto;
+    text-align:center;
+}
+.close-overlay {
+    margin-top:20px;
+    padding:10px 20px;
+    cursor:pointer;
+    background:#ff6600;
+    color:white;
+    border:none;
+    border-radius:5px;
+}
+
+/* FOOTER */
+footer {background:#111; color:white; text-align:center; padding:20px;}
+
+/* RESPONSIVE HP */
+@media (max-width:768px) {
+    .header {flex-direction:column; align-items:flex-start; gap:10px;}
+    .header-left {margin-bottom:10px;}
+    .header-right {flex-direction:column; align-items:flex-start; gap:5px;}
+    .nav-menu a {margin-left:0; margin-right:10px; margin-top:5px;}
+    .hero {
+        height:auto;
+        padding:80px 20px 50px 20px;
+        justify-content:flex-start;
+        text-align:center;
+    }
+    .hero h1 {font-size:28px;}
+    .hero p {font-size:16px;}
+    .btn {padding:10px 30px; font-size:14px;}
+    .products {gap:10px;}
+    .product {width:100%; max-width:200px; margin:auto;}
+    .brands {gap:20px; justify-content:center;}
+    .brand-logo {width:80px;}
+    iframe {width:100% !important;}
+}
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="header-left">
+        <div class="title">BERLIAN BAN PATI</div>
+        <div class="alamat">📍 Jl. Mr. Iskandar No. 82 Pati</div>
+    </div>
+    <div class="header-right">
+        <div class="hari">🗓️ Senin - Sabtu</div>
+        <div class="jam">🕒 07.00 - 16.00 WIB</div>
+        <div class="nav-menu">
+            <a id="menu-home">Home</a>
+            <a id="menu-service">Service</a>
+            <a id="menu-brand">Brand</a>
+            <a id="menu-contact">Contact</a>
+        </div>
+    </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Ban Berkualitas, Harga Terbaik</h1>
+    <p>Solusi kebutuhan Ban Anda</p>
+    <a class="btn" href="#map-section">Location</a>
+</section>
+
+<!-- SERVICE SECTION -->
+<section class="section" id="services">
+<h2>Layanan Kami</h2>
+<div class="products">
+    <div class="product"><h3>Ganti Ban</h3></div>
+    <div class="product"><h3>Balancing</h3></div>
+    <div class="product"><h3>Spooring</h3></div>
+    <div class="product"><h3>Ganti Oli</h3></div>
+</div>
+</section>
+
+<!-- BRAND SECTION -->
+<section class="section" id="brands">
+<h2>Brand yang Kami Jual</h2>
+<div class="brands">
+    <img src="Bridgestone.jpg" alt="Bridgestone" class="brand-logo" data-brand="Bridgestone">
+    <img src="Dunlop.jpg" alt="Dunlop" class="brand-logo" data-brand="Dunlop">
+    <img src="GTRadial.jpg" alt="GTRadial" class="brand-logo" data-brand="GTRadial">
+    <img src="Michelin.jpg" alt="Michelin" class="brand-logo" data-brand="Michelin">
+    <img src="Swallow.jpg" alt="Swallow" class="brand-logo" data-brand="Swallow">
+    <img src="Accelera.jpg" alt="Accelera" class="brand-logo" data-brand="Accelera">
+    <img src="Delium.jpg" alt="Delium" class="brand-logo" data-brand="Delium">
+    <img src="Hankook.jpg" alt="Hankook" class="brand-logo" data-brand="Hankook">
+</div>
+</section>
+
+<!-- OVERLAYS BRAND -->
+<!-- BRIDGESTONE -->
+<div class="brand-overlay" id="overlay-Bridgestone">
+  <div class="overlay-content">
+    <h2>Tipe Ban Bridgestone</h2>
+    <div class="products">
+      <div class="product"><img src="potenza.jpg"></div>
+      <div class="product"><img src="turanza.jpg"></div>
+      <div class="product"><img src="alenza.jpg"></div>
+      <div class="product"><img src="ecopia.jpg"></div>
+      <div class="product"><img src="dueler.jpg"></div>
+      <div class="product"><img src="techno.jpg"></div>
+      <div class="product"><img src="duravis.jpg"></div>
+    </div>
+    <button class="close-overlay">✖ Tutup</button>
+  </div>
+</div>
+
+<!-- DUNLOP -->
+<div class="brand-overlay" id="overlay-Dunlop">
+  <div class="overlay-content">
+    <h2>Tipe Ban Dunlop</h2>
+    <div class="products">
+      <div class="product"><img src="r1.jpg"></div>
+      <div class="product"><img src="sp10.jpg"></div>
+      <div class="product"><img src="sp300.jpg"></div>
+      <div class="product"><img src="grandtrek st20.jpg">
+</div>
+      <div class="product"><img src="grandtrek st30.jpg">
+</div>
+      <div class="product"><img src="grandtrek at25.jpg">
+</div>
+      <div class="product"><img src="ec300.jpg"></div>
+    </div>
+    <button class="close-overlay">✖ Tutup</button>
+  </div>
+</div>
+
+<!-- GT RADIAL -->
+<div class="brand-overlay" id="overlay-GTRadial">
+  <div class="overlay-content">
+    <h2>Tipe Ban GT Radial</h2>
+    <div class="products">
+      <div class="product"><img src="champiro gtx pro.jpg"></div>
+      <div class="product"><img src="champiro ecotec.jpg"></div>
+      <div class="product"><img src="champiro luxe.jpg"></div>
+      <div class="product"><img src="savero at pro.jpg"></div>
+      <div class="product"><img src="savero mt.jpg"></div>
+      <div class="product"><img src="savero suv.jpg"></div>
+      <div class="product"><img src="maxmiler pro.jpg"></div>
+    </div>
+    <button class="close-overlay">✖ Tutup</button>
+  </div>
+</div>
+
+<div class="brand-overlay" id="overlay-Michelin">
+  <div class="overlay-content">
+    <h2>Tipe Ban Michelin</h2>
+    <div class="products">
+      <div class="product"><img src="michelin_x1.jpg" alt="Michelin X1"><h3>Michelin X1</h3></div>
+      <div class="product"><img src="michelin_x2.jpg" alt="Michelin X2"><h3>Michelin X2</h3></div>
+    </div>
+    <button class="close-overlay">✖ Tutup</button>
+  </div>
+</div>
+
+
+<!-- MAP SECTION -->
+<section class="section" id="map-section">
+<h2>Lokasi Kami</h2>
+<iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d96565.07475443334!2d110.94741184105968!3d-6.813057908382592!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e70d25c22222d13%3A0xeb90692b20a189f5!2sBerlian%20Ban%20Pati!5e0!3m2!1sid!2sid!4v1775626077064!5m2!1sid!2sid"
+  width="90%" height="300" style="border:0;" allowfullscreen="" loading="lazy">
+</iframe>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<p>© 2026 BERLIAN BAN PATI</p>
+</footer>
+
+<script>
+// Overlay brand
+const brandLogos = document.querySelectorAll('.brand-logo');
+const overlays = document.querySelectorAll('.brand-overlay');
+brandLogos.forEach(logo => {
+    logo.addEventListener('click', ()=>{
+        const brand = logo.dataset.brand;
+        const overlay = document.getElementById(`overlay-${brand}`);
+        if(overlay) overlay.style.display = 'flex';
+    });
+});
+overlays.forEach(overlay => {
+    overlay.querySelector('.close-overlay').addEventListener('click', ()=>{
+        overlay.style.display = 'none';
+        document.getElementById('brands').scrollIntoView({behavior:'smooth'});
+    });
+    overlay.addEventListener('click', e=>{
+        if(e.target===overlay){
+            overlay.style.display='none';
+            document.getElementById('brands').scrollIntoView({behavior:'smooth'});
+        }
+    });
+});
+
+// Menu scroll
+document.getElementById('menu-home').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+document.getElementById('menu-service').addEventListener('click', ()=>document.getElementById('services').scrollIntoView({behavior:'smooth'}));
+document.getElementById('menu-brand').addEventListener('click', ()=>document.getElementById('brands').scrollIntoView({behavior:'smooth'}));
+document.getElementById('menu-contact').addEventListener('click', ()=>{
+    window.open('https://wa.me/6281234567890','_blank');
+});
+</script>
+
+</body>
+</html>
